@@ -96,3 +96,47 @@ const observer = new IntersectionObserver((entries) => {
 sections.forEach((section) => {
     observer.observe(section)
 })
+
+
+// 문의 폼 선택
+const contactForm = document.querySelector("#contact-form")
+
+// 입력 요소 선택
+const nameInput = document.querySelector("#name")
+const emailInput = document.querySelector("#email")
+const messageInput = document.querySelector("#message")
+
+// 폼 제출 이벤트
+contactForm.addEventListener("submit", (event) => {
+    event.preventDefault()
+
+    // 입력값 가져오기
+    const name = nameInput.value.trim()
+    const email = emailInput.value.trim()
+    const message = messageInput.value.trim()
+
+    const nameError = document.querySelector("#name-error")
+    const emailError = document.querySelector("#email-error")
+    const messageError = document.querySelector("#message-error")
+
+    nameError.textContent = ""
+    emailError.textContent = ""
+    messageError.textContent = ""
+
+    if (name === "") {
+        nameError.textContent = "이름을 입력해 주세요."
+    }
+    
+    if (email === "") {
+        emailError.textContent = "이메일을 입력해 주세요."
+    }
+
+    if (message === "") {
+        messageError.textContent = "메시지를 입력해 주세요."
+    }
+
+
+    console.log("이름:", name)
+    console.log("이메일:", email)
+    console.log("메시지:", message)
+})
