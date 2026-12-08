@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>나의 포트폴리오</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/main.js" defer></script>  <!-- defer는 html문서 읽은 후 script 실행 -->
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <h1>My Portfolio</h1>
+
+        <button id="theme-toggle">
+            다크모드
+        </button>
+
+        <button id="menu-toggle" arial-label="메뉴 열기">
+            ☰
+        </button>
+
+        <nav id="nav-menu">
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- Hero -->
+        <section id="hero">
+            <h2>안녕하세요!</h2>
+            <p>저는 개발자를 꿈꾸는 사람입니다.</p>
+
+            <a href="#projects">프로젝트 보기</a>
+            <a href="#contact">연락하기</a>
+        </section>
+
+        <!-- About -->
+        <section id="about">
+            <h2>About Me</h2>
+
+            <article>
+                <img src="images/profile.jpg" alt="나의 프로필 사진">
+
+                <div>
+                    <h3>저를 소개합니다.</h3>
+                    <p>
+                        저는 웹 개발과 인공지능에 관심이 있습니다.
+                        새로운 기술을 배우고 직접 만들어 보는 것을 좋아합니다.
+                    </p>
+                </div>
+            </article>
+        </section>
+
+        <!-- Skills -->
+        <section id="skills">
+            <h2>Skills</h2>
+
+            <ul>
+                <li>HTML</li>
+                <li>CSS</li>
+                <li>JavaScript</li>
+                <li>Python</li>
+                <li>Git & GitHub</li>
+            </ul>
+        </section>
+
+        <!-- Projects -->
+        <section id="projects">
+            <h2>Projects</h2>
+
+            <div class="project-list">
+                <!-- GitHub API로 프로젝트 카드가 추가될 영역 -->
+                
+                 <article class="project-card">
+                    <h3>Python Quiz Game</h3>
+                    <p>Python으로 만든 퀴즈 게임입니다.</p>
+                </article>
+
+                <article class="project-card">
+                    <h3>Mini NPU Simulator</h3>
+                    <p>행렬 연산을 시뮬레이션하는 프로젝트입니다.</p>
+                </article>
+
+                <article class="project-card">
+                    <h3>Portfolio Website</h3>
+                    <p>HTML, CSS, JavaScript로 만든 웹사이트입니다.</p>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section id="contact">
+            <h2>Contact</h2>
+
+            <form id="contact-form">
+
+                <div>
+                    <label for="name">이름</label>
+                    <input type="text" id="name" name="name">
+                    <p class="error-message" id="name-error"></p>
+                </div>
+
+                <div>
+                    <label for="email">이메일</label>
+                    <input type="email" id="email" name="email">
+                    <p class="error-message" id="email-error"></p>
+                </div>
+
+                <div>
+                    <label for="message">메시지</label>
+                    <textarea id="message" name="message"></textarea>
+                    <p class="error-message" id="message-error"></p>
+                </div>
+
+                <button type="submit">보내기</button>
+
+                <p id="form-success"></p>
+            </form>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>Copyright 2026 My Portfolio</p>
+
+        <a href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </footer>
+
+    <!-- 맨 위로 이동 버튼 -->
+    <button id="scroll-top" aria-label="맨 위로 이동">
+        ▲
+    </button>
+
+</body>
+</html>
