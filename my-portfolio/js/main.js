@@ -101,6 +101,9 @@ sections.forEach((section) => {
 // 문의 폼 선택
 const contactForm = document.querySelector("#contact-form")
 
+// 성공메시지 가져오기
+const successMessage = document.querySelector("#form-success")
+
 // 입력 요소 선택
 const nameInput = document.querySelector("#name")
 const emailInput = document.querySelector("#email")
@@ -109,6 +112,9 @@ const messageInput = document.querySelector("#message")
 // 폼 제출 이벤트
 contactForm.addEventListener("submit", (event) => {
     event.preventDefault()
+
+    // 이메일형식검사
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
     // 입력값 가져오기
     const name = nameInput.value.trim()
@@ -123,20 +129,110 @@ contactForm.addEventListener("submit", (event) => {
     emailError.textContent = ""
     messageError.textContent = ""
 
+    let isValid = true
+
     if (name === "") {
         nameError.textContent = "이름을 입력해 주세요."
+        isValid = false
     }
     
     if (email === "") {
         emailError.textContent = "이메일을 입력해 주세요."
+        isValid = false
+    }
+    else if (!emailPattern.test(email)) {
+        emailError.textContent = "올바른 이메일 형식을 입력해 주세요."
+        isValid = false
     }
 
     if (message === "") {
         messageError.textContent = "메시지를 입력해 주세요."
+        isValid = false
     }
 
 
-    console.log("이름:", name)
-    console.log("이메일:", email)
-    console.log("메시지:", message)
+    if (isValid) {
+        console.log("이름:", name)
+        console.log("이메일:", email)
+        console.log("메시지:", message)
+
+        alert("문의가 성공적으로 접수되었습니다.")
+
+        successMessage.textContent = "문의가 성공적으로 접수되었습니다."
+
+        contactForm.reset()
+    }
 })
+
+// 프로젝트 요소 가져오기
+const projectList = document.querySelector(".project-list")
+
+// github 저장소 가져오기
+const fetchProjects = async () => {
+    try {
+        projectList.innerHTML = `
+            <p>프로젝트를 불러오는 중...</p>
+        `
+
+        const response = await fetch(
+        "https://api.github.com/users/pky4302124/repos?sort=updated"
+        )
+
+        console.log("요청 성공 여부: ", response.ok)
+        console.log("HTTP 상태 코드: ", response.status)
+
+        if (!response.ok) {
+            throw new Error(`프로젝트를 불러오지 못했습니다. 응답상태 ${response.status}`)
+        }
+
+        //응답받은 json을 자바스크립트 객체화 하기 위함 (자바스크립트 데이터로 변환)
+        const projects = await response.json()
+
+        //프로젝트가 없으면
+        if (projects.length === 0) {
+            projectList.innerHTML = `
+                <p>표시할 프로젝트가 없습니다.</p>
+            `
+            return
+        }
+
+        const filteredProjects = projects.filter(project => !project.fork)
+        // console.log(projects)
+        projectList.innerHTML = filteredProjects
+                .slice(0, 3)
+                .map(({ name, description, language, stargazers_count, updated_at, html_url}) => `
+                <article class="project-card">
+                    <h3>${name}</h3>
+                    <p>${description || "프로젝트 설명이 없습니다."}</p>
+                    <p>사용 언어: ${language || "정보 없음"}</p>
+                    <p>⭐ Stars: ${stargazers_count}</p>
+                    <p>마지막 수정: ${new Date(updated_at).toLocaleDateString("ko-KR")}</p>
+                    <a href="${html_url}" target="_blank">
+                        GitHub에서 보기
+                    </a>
+                </article>
+            `).join("")
+
+    }
+    catch (error) {
+        console.log("오류발생: ", error.message)
+        // alert(error.message)
+
+        if (error.message.includes("403")) {`
+            <p>GitHub API 요청 횟수 제한에 도달했습니다.
+            잠시 후 다시 시도해 주세요.</p>
+            <button id="retry-button">다시 시도</button>
+            `
+        }
+        else {
+            projectList.innerHTML = `
+            <p>프로젝트를 불러올 수 없습니다.</p>
+            <button class="retry-button" type="button">다시시도</button>
+        `
+        }
+        
+        const retryButton = projectList.querySelector(".retry-button")
+        retryButton.addEventListener("click", fetchProjects)
+    }
+}
+fetchProjects()

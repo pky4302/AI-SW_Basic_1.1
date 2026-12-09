@@ -18,7 +18,7 @@
             다크모드
         </button>
 
-        <button id="menu-toggle" arial-label="메뉴 열기">
+        <button id="menu-toggle" aria-label="메뉴 열기">
             ☰
         </button>
 
@@ -76,23 +76,7 @@
             <h2>Projects</h2>
 
             <div class="project-list">
-                <!-- GitHub API로 프로젝트 카드가 추가될 영역 -->
-                
-                 <article class="project-card">
-                    <h3>Python Quiz Game</h3>
-                    <p>Python으로 만든 퀴즈 게임입니다.</p>
-                </article>
-
-                <article class="project-card">
-                    <h3>Mini NPU Simulator</h3>
-                    <p>행렬 연산을 시뮬레이션하는 프로젝트입니다.</p>
-                </article>
-
-                <article class="project-card">
-                    <h3>Portfolio Website</h3>
-                    <p>HTML, CSS, JavaScript로 만든 웹사이트입니다.</p>
-                </article>
-
+                <!--로딩과 GitHub API로 프로젝트 카드가 추가될 영역 -->
             </div>
         </section>
 
@@ -100,7 +84,7 @@
         <section id="contact">
             <h2>Contact</h2>
 
-            <form id="contact-form">
+            <form id="contact-form" novalidate>
 
                 <div>
                     <label for="name">이름</label>
@@ -120,9 +104,10 @@
                     <p class="error-message" id="message-error"></p>
                 </div>
 
+                <p id="form-success" class="form-success"></p>
+
                 <button type="submit">보내기</button>
 
-                <p id="form-success"></p>
             </form>
         </section>
 
