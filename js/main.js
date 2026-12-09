@@ -175,7 +175,7 @@ const fetchProjects = async () => {
         `
 
         const response = await fetch(
-        "https://api.github.com/users/pky4302124/repos?sort=updated"
+        "https://api.github.com/users/pky4302/repos?sort=updated"
         )
 
         console.log("요청 성공 여부: ", response.ok)
