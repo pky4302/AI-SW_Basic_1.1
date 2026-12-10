@@ -26,8 +26,11 @@
     @media 명령어를 활용하여 모바일, 데스크톱 환경에서 적용되는 크기 지정.
     hover와 스크롤 감지 애니메이션 적용. 
 
-  - JavaScript
+  - JavaScript 와 콜백 함수
     HTML 요소를 querySelector()를 통해 꺼내는 작업이 우선. 그 후 해당 요소에 addEventListener() 이벤트 적용.
+
+    콜백 함수: 다른 함수에 전달해 두었다가, 특정 상황이 발생하면 나중에 실행되는 함수.
+
 
     1.햄버거 버튼과 네이비게이션 메뉴
 
@@ -52,7 +55,7 @@
 
       헤더 요소를 찾고, 브라우저 화면에  "scroll" 이벤트를 적용 후, 화면이 60px 초과하여 내려가면 헤더 색이 변하는 조건문을 쓰며,
       헤더 태그 속성에 scrolled가 붙으면 해당 CSS 파일에 미리 작성해둔 header.scrolled가 적용되고, 이 또한 header 태그 속성의
-      상태변화가 일어난 후 변화된 랜더링이 화면에 연출됨.  
+      상태변화가 일어난 후 변화된 랜더링이 화면에 연출됨.
       
     4.다크모드
 
@@ -70,6 +73,7 @@
       section 태그에 내부 요소를 모두 찾고, Intersection Observer를 생성.
       HTML 요소 하나 하나를 forEach로 꺼내어 화면에 나타남이 감지되면 해당되는 요소 태그 속성에 "visible"이 붙게 하여
       슬며시 나타나는 애니메이션 효과 보여줌. section.visible 이라는 CSS가 이미 있기에 해당 속성을 상태관리에 활용하는 것임.
+      임계값 20%에 도달 시 함수 실행.
 
     6.문의 폼 유효성 검사
 
@@ -89,23 +93,64 @@
       await: API 요청 응답은 한쌍의 필수 작업이니, 이를 수행하는 함수는 완료될 때까지 기다리되 다른 자바스크립트 상태 작업은 할 수 있다.
              (필수작업을 기다린다는 정도의 느낌)
 
-      project-list 요소가 상태변경되어야 하니까 요소를 찾고, git 저장소 정보를 git API로 요청하여 응답본문을 json으로 받아온다.
+      project-list 요소가 상태변경되어야 하니까 요소를 찾고, git 저장소 정보를 git API로 요청하여 응답본문을 json(배열형식)으로 받아온다.
       fetch 함수를 비동기로 응답본문을 받아오고 받은 응답을 JS가 읽을 수 있도록 .json을 사용하여 변환.
       후 받아온 응답본문은 projects라는 자바스크립트 객체로서 활용가능하게 됨.
       객체를 활용하면 응답본문의 내용을 가져올 수 있음.
       project-list 태그에 innerHTML을 적용하여 태그 내부에 나타나게 될 프로젝트 활동 사항을 상태변화하여 보여줌, 이때 .map()을 활용하여
       API 응답 내부 속 배열 하나 하나에 해당하는 값을 구조분해할당하여 꺼낸 뒤 사용하면, project.name 하지 않아도 순회하여 필요한 정보를
-      HTML 상태변화를 통해 보여질 수 있음.  
+      HTML 상태변화를 통해 보여질 수 있음.
 
+      불러온 깃허브 프로젝트가 없으면 project-list 태그가 의미 없어지므로, 응답받아 변수 저장한 projects에서 배열이 만약 0개 이면
+      innerHTML로 p 태그에 오류메시지를 띄우도록 HTML을 수정하여 화면에 나타나도록 함.
+      API 응답상태에 대한 결과는 response 변수에 있으니 이를 활용하여 response에 있는 정보에서 응답상태를 꺼내어 상태 bool 값으로
+      조건문에 (!false) 하여 오류발생 시킨 후 catch에서 실패여부 메시지 띄우고 새로고침 버튼 나오도록 상태 관리처리.
 
   - GitHub API
+
+    깃 저장소의 정보를 요청하고 응답받아 응답본문을 자바스크립트 객체 전환 후 구조분해할당 방식으로 지금까지 해온 프로젝트를
+    화면에 카드형식으로 보여줌.
+
   - GitHub Pages
 
+    깃 저장소 파일을 불러 로컬 뿐만 아니라 다른 컴퓨터 브라우저에서도 보이도록 링크로 배포.
+
+    
+
 
 
 ```
-```
 
-스크린샷:
 
-```
+<스크린샷>
+
+모바일:
+
+
+<img width="449" height="857" alt="image" src="https://github.com/user-attachments/assets/892a5774-2126-4ed7-aaff-9760afa6fa53" />
+
+<img width="448" height="795" alt="image" src="https://github.com/user-attachments/assets/5ce8c938-ae55-48c6-966e-78c9e24cf566" />
+
+<img width="451" height="389" alt="image" src="https://github.com/user-attachments/assets/5d178f96-0bdc-4dde-b539-c1ba666c5567" />
+
+다크모드:
+
+<img width="436" height="856" alt="image" src="https://github.com/user-attachments/assets/855169e5-d77a-46d5-840c-2a133cb3e74e" />
+
+
+<img width="434" height="800" alt="image" src="https://github.com/user-attachments/assets/ec6e1873-824e-495d-a236-a35ebcc301d4" />
+
+<img width="435" height="481" alt="image" src="https://github.com/user-attachments/assets/e1424665-bedd-4be7-acf0-81b41b0090c8" />
+
+
+데스크톱:
+
+<img width="1508" height="872" alt="image" src="https://github.com/user-attachments/assets/1cd979d1-ccff-4881-9732-cc38001ea670" />
+
+<img width="1509" height="846" alt="image" src="https://github.com/user-attachments/assets/fbaa1dcc-f521-4618-bbf1-7d76f3f6f563" />
+
+다크모드:
+
+<img width="1513" height="875" alt="image" src="https://github.com/user-attachments/assets/41287889-07b3-4c6d-9737-566d24d6870a" />
+
+<img width="1511" height="852" alt="image" src="https://github.com/user-attachments/assets/eeb0cf4b-4f4f-4428-9f56-cba0043dd57f" />
